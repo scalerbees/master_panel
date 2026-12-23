@@ -127,7 +127,7 @@ describe('checks the build must pass (15.5)', () => {
       + w3.scalerbees_fees + w3.product_cost_b));
 });
 
-describe('the worked monthly example (B44, waiting for approval)', () => {
+describe('the worked monthly example (B44)', () => {
   const monthly = read('monthly_example.json');
   it.each(['on_1_january', 'on_10_january'])('%s', (day) => {
     const { parts, month_spend, expected } = monthly[day];

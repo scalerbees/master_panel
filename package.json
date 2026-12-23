@@ -17,6 +17,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "samples": "node --env-file-if-exists=.env scripts/pull-samples.ts",
     "worker": "node --env-file-if-exists=.env src/worker/main.ts",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",

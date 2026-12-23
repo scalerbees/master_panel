@@ -72,6 +72,7 @@ Needs Node.js 24 and Docker. Run these from the top folder.
 | Look through the tables in a browser | `npm run db:browse` |
 | Run the app at http://localhost:3000 | `npm run dev` |
 | Run the worker once | `npm run worker` |
+| Save cleaned sample responses from a live source (uses the keys in `.env`) | `npm run samples -- shopify`, `npm run samples -- meta`, or `npm run samples -- aishyp AWB:ORDER` |
 | Run code checks and tests (needs the database) | `npm run check` |
 | Run the screen tests, desktop and phone | `npx playwright install chromium` once, then `npm run test:screens` |
 | Make a migration after changing `src/db/schema.ts` | `npm run db:generate` |
