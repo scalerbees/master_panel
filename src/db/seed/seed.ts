@@ -180,7 +180,7 @@ export async function seed(database: Database): Promise<void> {
     await tx.insert(t.sellerSettings).values({
       seller_id: oakline, setting: 'flat_shipping_fee', starts_on: '2027-01-01', value: '95', set_by: admin.id,
     });
-    // The expected P&L of section 15.2. From M2 on, the calculation engine writes these rows.
+    // The expected P&L of section 15.2. The recalculation job writes these rows from M3 on.
     await tx.insert(t.pnlWeekly).values(fixture.weeks.map((week) => {
       const { inputs, expected: e } = week;
       return {

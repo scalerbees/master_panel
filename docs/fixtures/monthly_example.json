@@ -1,0 +1,30 @@
+{
+  "about": "A worked monthly example (SPEC.md B44), worked out by hand for the rules of section 5.4.4. Proposed on 23 Dec 2026, waiting for the owner's approval.",
+  "month_start": "2026-12-01",
+  "settings": { "gst_rate": 0.18, "fee_rate": 0.03, "flat_shipping_fee": 90 },
+  "predicted_rto_pct": 0.3,
+  "on_1_january": {
+    "today": "2027-01-01",
+    "month_spend": { "meta_spend_ex_gst": 90000, "google_spend_ex_gst": 0 },
+    "parts": [
+      { "about": "1 to 13 Dec, weeks already settled", "status": "settled",
+        "inputs": { "total_orders": 220, "awb_orders": 200, "awaiting_awb": 0, "awb_cancelled_before_pickup": 2, "delivered_to_date": 130, "rto_to_date": 58, "lost": 2, "gross_value_awb": 200000, "delivered_value_to_date": 130000, "cost_awb": 80000, "cost_delivered_to_date": 52000, "cost_lost": 800, "refunds_credited": 180, "extra_charges": 150 } },
+      { "about": "14 to 20 Dec, W-2", "status": "predicted",
+        "inputs": { "total_orders": 110, "awb_orders": 100, "awaiting_awb": 0, "awb_cancelled_before_pickup": 1, "delivered_to_date": 40, "rto_to_date": 10, "lost": 0, "gross_value_awb": 100000, "delivered_value_to_date": 40000, "cost_awb": 40000, "cost_delivered_to_date": 16000, "cost_lost": 0, "refunds_credited": 90, "extra_charges": 0 } },
+      { "about": "21 to 27 Dec, W-1", "status": "predicted",
+        "inputs": { "total_orders": 120, "awb_orders": 110, "awaiting_awb": 0, "awb_cancelled_before_pickup": 0, "delivered_to_date": 20, "rto_to_date": 3, "lost": 0, "gross_value_awb": 112000, "delivered_value_to_date": 20400, "cost_awb": 44000, "cost_delivered_to_date": 8000, "cost_lost": 0, "refunds_credited": 0, "extra_charges": 0 } },
+      { "about": "28 to 31 Dec, in the week that is still running", "status": "predicted",
+        "inputs": { "total_orders": 70, "awb_orders": 40, "awaiting_awb": 25, "awb_cancelled_before_pickup": 0, "delivered_to_date": 0, "rto_to_date": 0, "lost": 0, "gross_value_awb": 41000, "delivered_value_to_date": 0, "cost_awb": 16400, "cost_delivered_to_date": 0, "cost_lost": 0, "refunds_credited": 0, "extra_charges": 0 } }
+    ],
+    "expected": { "total_orders": 520, "cancelled_orders": 70, "awaiting_awb": 25, "awb_generated_orders": 450, "in_transit_orders": 177, "delivered_orders": 305, "rto_orders": 143, "lost_orders": 2, "gross_revenue": 453000, "total_sales": 307100, "shipping_charge": -40770, "shipping_adjusted": 120, "marketing_spend": -106200, "meta_spend": -106200, "google_spend": 0, "scalerbees_fees": -10871, "net_sum_a": 149379, "product_cost_b": -123080, "net_profit": 26299 }
+  },
+  "on_10_january": {
+    "today": "2027-01-10",
+    "month_spend": { "meta_spend_ex_gst": 90000, "google_spend_ex_gst": 0 },
+    "parts": [
+      { "about": "The whole month, settled", "status": "settled",
+        "inputs": { "total_orders": 520, "awb_orders": 450, "awaiting_awb": 0, "awb_cancelled_before_pickup": 3, "delivered_to_date": 296, "rto_to_date": 145, "lost": 3, "gross_value_awb": 453000, "delivered_value_to_date": 298400, "cost_awb": 180400, "cost_delivered_to_date": 119500, "cost_lost": 1200, "refunds_credited": 670, "extra_charges": 150 } }
+    ],
+    "expected": { "total_orders": 520, "cancelled_orders": 70, "awaiting_awb": 0, "awb_generated_orders": 450, "in_transit_orders": 0, "delivered_orders": 296, "rto_orders": 151, "lost_orders": 3, "gross_revenue": 453000, "total_sales": 298400, "shipping_charge": -40770, "shipping_adjusted": 520, "marketing_spend": -106200, "meta_spend": -106200, "google_spend": 0, "scalerbees_fees": -10563, "net_sum_a": 141387, "product_cost_b": -120700, "net_profit": 20687 }
+  }
+}
