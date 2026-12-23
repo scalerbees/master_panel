@@ -68,6 +68,7 @@ Needs Node.js 24 and Docker. Run these from the top folder.
 | Make your `.env` file (once) | `npm run setup` |
 | Start the database on this computer | `npm run db:up` |
 | Run migrations | `npm run db:migrate` |
+| Load the two sample sellers | `npm run db:seed` |
 | Run the app at http://localhost:3000 | `npm run dev` |
 | Run the worker once | `npm run worker` |
 | Run code checks and tests (needs the database) | `npm run check` |
@@ -75,4 +76,4 @@ Needs Node.js 24 and Docker. Run these from the top folder.
 | Make a migration after changing `src/db/schema.ts` | `npm run db:generate` |
 | Stop the database | `npm run db:down` |
 
-Where things live: screens in `src/app/`, the calculation engine in `src/engine/`, source connectors in `src/connectors/`, jobs in `src/jobs/`, tables and migrations in `src/db/`. The code checker refuses a database or network import inside `src/engine/`, and a connector import inside a screen.
+Where things live: screens in `src/app/`, the calculation engine in `src/engine/`, source connectors in `src/connectors/`, jobs in `src/jobs/`, tables and migrations in `src/db/`. Every query for one seller goes through `asSeller` or `asJob` in `src/data/seller-scope.ts`; a new table with a `seller_id` needs the `one_seller` rule in its migration (a test checks this). The code checker refuses a database or network import inside `src/engine/`, and a connector import inside a screen.

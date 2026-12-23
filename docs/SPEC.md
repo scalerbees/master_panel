@@ -920,6 +920,17 @@ Notes:
 - seller_billing is kept apart from sellers so that billing details can be limited to team admins (B18).
 - connections holds every stored key. Its secret columns are encrypted with a key that lives outside the database (B13).
 
+Added with the build plan (23 Dec 2026):
+
+| Table | One row per | Main fields |
+|---|---|---|
+| `sessions` | Signed-in browser | hash of the cookie, user, seller open in view-as, keep signed in, expiry |
+| `global_settings` | Setting and start date | GST rate, default RTO %, missing-cost %, predicted weeks, month settle day |
+| `aishyp_status_map` | AiShyp status value | order state, final or not, who changed it (O1) |
+
+- `seller_settings` holds one row per seller, rate and start date, because each rate has its own start date (section 9).
+- The database enforces B05 itself: a query runs as a role that sees only the rows of the seller set for it.
+
 Suggested conventions:
 
 - Every table that belongs to a seller carries the seller's ID, and every query filters on it (B05).

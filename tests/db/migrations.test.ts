@@ -1,41 +1,27 @@
-import { existsSync } from 'node:fs';
-import { randomBytes } from 'node:crypto';
-import pg from 'pg';
-import { afterAll, beforeAll, expect, it } from 'vitest';
+import { expect, it } from 'vitest';
 import { runMigrations } from '../../src/db/run-migrations.ts';
+import { temporaryDatabase } from './temporary-database.ts';
 
-if (!process.env.DATABASE_URL && existsSync('.env')) process.loadEnvFile('.env');
+const db = temporaryDatabase({ migrate: false });
 
-// Each run gets its own empty database, so the one you are using is never touched.
-const name = `panel_test_${randomBytes(6).toString('hex')}`;
-let admin: pg.Pool;
-let pool: pg.Pool;
+const SECTION_11 = [
+  'raw_shopify_orders', 'raw_aishyp_tracking', 'raw_aishyp_ledger', 'raw_ad_insights',
+  'sellers', 'seller_billing', 'seller_settings', 'users', 'ad_accounts', 'connections', 'orders', 'order_items',
+  'variant_costs', 'shipments', 'shipment_events', 'shipping_ledger', 'ad_spend_daily',
+  'order_facts', 'daily_metrics', 'pnl_weekly', 'pnl_monthly', 'rto_predictions',
+  'sync_runs', 'audit_log', 'exports',
+];
 
-beforeAll(async () => {
-  const url = new URL(process.env.DATABASE_URL ?? '');
-  admin = new pg.Pool({ connectionString: url.href, max: 1 });
-  await admin.query(`create database ${name}`);
-  url.pathname = `/${name}`;
-  pool = new pg.Pool({ connectionString: url.href });
-});
-
-afterAll(async () => {
-  await pool?.end();
-  await admin?.query(`drop database if exists ${name}`);
-  await admin?.end();
-});
-
-it('migrations run on an empty database, and running them again changes nothing', async () => {
-  const state = async () => {
-    const tables = await pool.query(
-      `select table_schema, table_name from information_schema.tables
-       where table_schema not in ('pg_catalog', 'information_schema') order by 1, 2`,
-    );
-    const applied = await pool.query('select hash from drizzle.__drizzle_migrations order by id');
-    return { tables: tables.rows, applied: applied.rows };
-  };
-  await runMigrations(pool);
+it('migrations make every table on an empty database, and running them again changes nothing', async () => {
+  const state = async () => ({
+    tables: (await db.pool.query("select tablename from pg_tables where schemaname = 'public' order by 1")).rows
+      .map((row) => row.tablename),
+    applied: (await db.pool.query('select hash from drizzle.__drizzle_migrations order by id')).rows,
+    settings: (await db.pool.query('select setting, value from global_settings order by 1')).rows,
+  });
+  await runMigrations(db.pool);
   const first = await state();
-  await runMigrations(pool);
+  expect(first.tables).toEqual([...SECTION_11, 'sessions', 'global_settings', 'aishyp_status_map'].sort());
+  await runMigrations(db.pool);
   expect(await state()).toEqual(first);
 });

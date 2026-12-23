@@ -12,6 +12,7 @@
     "db:down": "docker compose down",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env src/db/migrate.ts",
+    "db:seed": "node --env-file-if-exists=.env src/db/seed/main.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

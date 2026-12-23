@@ -4,6 +4,7 @@ The spec's own decision log is Appendix A of `SPEC.md`: 63 answers, up to 23 Dec
 
 | Date | Decision | Why | Agreed by | SPEC.md sections changed |
 |---|---|---|---|---|
+| 23 Dec 2026 | Three tables added: `sessions`, `global_settings`, `aishyp_status_map`. `seller_settings` has one row per rate and start date. | Sign-in, all-seller settings and the status table need a home; the two rates start on different dates. | Scalerbees, with the build plan | 11 |
 | 23 Dec 2026 | Hosting starts on free services: Google Cloud Run in Mumbai for the app and the worker, Neon in Singapore for the database. A timer starts the worker. | The owner wants no hosting cost until the panel grows. A worker that stops lets the free database sleep. | Scalerbees, in the project chat | 16 (O8), 17, 14 (B45) |
 | 23 Dec 2026 | The code lives in the private GitHub repository scalerbees/master_panel. | It was already there and empty. | Scalerbees, in the project chat | None |
 | 23 Dec 2026 | Libraries approved: Node.js 24, Next.js 16, TypeScript 6, PostgreSQL 18, Drizzle, argon2, decimal.js, Zod, Tailwind CSS 4, hand-drawn SVG graphs, write-excel-file, Vitest, Playwright. | Current, maintained versions. TypeScript 7 is not yet accepted by the code checker. | Scalerbees, in the project chat | 17 |
