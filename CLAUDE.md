@@ -70,6 +70,7 @@ Needs Node.js 24 and Docker. Run these from the top folder.
 | Run migrations | `npm run db:migrate` |
 | Load the two sample sellers | `npm run db:seed` |
 | Look through the tables in a browser | `npm run db:browse` |
+| See the panel with the sample sellers at http://localhost:3000 | `npm run demo` |
 | Run the app at http://localhost:3000 | `npm run dev` |
 | Run the worker once | `npm run worker` |
 | Save cleaned sample responses from a live source (uses the keys in `.env`) | `npm run samples -- shopify`, `npm run samples -- meta`, or `npm run samples -- aishyp AWB:ORDER` |

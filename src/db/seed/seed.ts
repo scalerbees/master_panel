@@ -2,6 +2,10 @@
 // Kesar Kitchenware is made up here, so tests can check that sellers stay apart.
 import { readFileSync } from 'node:fs';
 import { inArray } from 'drizzle-orm';
+import { hashPassword } from '../../auth/password.ts';
+import { readAdSpend, readOrders, readRates } from '../../data/engine-rows.ts';
+import { aggregate } from '../../engine/aggregate.ts';
+import { computePnl } from '../../engine/compute.ts';
 import type { Database, Transaction } from '../client.ts';
 import * as t from '../schema.ts';
 import { addDays, makeSample, type SampleDay, type SampleOrder, type SampleWeek } from './sample-orders.ts';
@@ -17,9 +21,11 @@ interface Fixture {
 
 export const OAKLINE = 'SB-7K4M-2QXP';
 export const KESAR = 'SB-3TN8-HV5C';
+/** Every sample login has this password. The sample is only ever loaded on your own computer. */
+export const SAMPLE_PASSWORD = 'honey-and-ledger';
 const SAMPLE_LOGINS = [OAKLINE, KESAR, 'ananya@scalerbees.example', 'dev@scalerbees.example'];
 /** The moment the sample data stands still at: 23 Dec 2026, 2 PM in India. */
-const AS_OF = new Date('2026-12-23T14:00:00+05:30');
+export const AS_OF = new Date('2026-12-23T14:00:00+05:30');
 const LIVE_SINCE = '2026-11-09';
 const FEE = 90;
 
@@ -54,7 +60,7 @@ async function insertAll<Row>(rows: Row[], insert: (part: Row[]) => Promise<unkn
 }
 
 async function addSeller(tx: Transaction, options: {
-  code: string; name: string; short: string; number: number; adminId: number;
+  code: string; name: string; short: string; number: number; adminId: number; passwordHash: string;
   weeks: SampleWeek[]; daily: SampleDay[];
 }): Promise<number> {
   const { code, name, short, number, adminId } = options;
@@ -73,7 +79,7 @@ async function addSeller(tx: Transaction, options: {
     { seller_id: id, setting: 'flat_shipping_fee', starts_on: LIVE_SINCE, value: String(FEE), set_by: adminId },
     { seller_id: id, setting: 'commission_rate', starts_on: LIVE_SINCE, value: '0.03', set_by: adminId },
   ]);
-  await tx.insert(t.users).values({ login_name: code, role: 'seller', seller_id: id, name });
+  await tx.insert(t.users).values({ login_name: code, role: 'seller', seller_id: id, name, password_hash: options.passwordHash, password_set_at: AS_OF });
   const account = `10293847561048${number}`;
   await tx.insert(t.adAccounts).values({
     seller_id: id, platform: 'meta', account_id: account, name, currency: 'INR', time_zone: 'Asia/Kolkata',
@@ -159,21 +165,35 @@ async function addSeller(tx: Transaction, options: {
   return id;
 }
 
+/** November, the one completed month, worked out from the sample orders. On 23 December it is settled. */
+async function addNovember(tx: Transaction, sellerId: number): Promise<void> {
+  const [first, last] = ['2026-11-01', '2026-11-30'];
+  const inputs = aggregate(await readOrders(tx, sellerId, first, last), await readRates(tx, sellerId));
+  const spend = await readAdSpend(tx, sellerId, first, last);
+  const { rto_pct, delivered_pct, ...rows } = computePnl([{ status: 'settled', inputs }], spend, '0.18');
+  await tx.insert(t.pnlMonthly).values({
+    ...rows, seller_id: sellerId, month_start: first, is_predicted: false, settles_on: '2026-12-10',
+    rto_pct: rto_pct.toFixed(6), delivered_pct: delivered_pct.toFixed(6), inputs: { ...inputs, ...spend },
+    in_transit_count: 0, is_newest: true, calculated_at: AS_OF,
+  });
+}
+
 /** Removes the sample sellers if they are there and loads them fresh. Touches no other seller. */
 export async function seed(database: Database): Promise<void> {
   const fixture: Fixture = JSON.parse(
     readFileSync(new URL('../../../docs/fixtures/pnl_fixtures.json', import.meta.url), 'utf8'),
   );
+  const passwordHash = await hashPassword(SAMPLE_PASSWORD);
   await database.transaction(async (tx) => {
     await tx.delete(t.sellers).where(inArray(t.sellers.code, [OAKLINE, KESAR]));
     await tx.delete(t.users).where(inArray(t.users.login_name, SAMPLE_LOGINS));
     const [admin] = await tx.insert(t.users).values([
-      { login_name: 'ananya@scalerbees.example', role: 'admin', name: 'Ananya R.' },
-      { login_name: 'dev@scalerbees.example', role: 'team', name: 'Dev S.' },
+      { login_name: 'ananya@scalerbees.example', role: 'admin', name: 'Ananya R.', password_hash: passwordHash, password_set_at: AS_OF },
+      { login_name: 'dev@scalerbees.example', role: 'team', name: 'Dev S.', password_hash: passwordHash, password_set_at: AS_OF },
     ]).returning({ id: t.users.id });
 
     const oakline = await addSeller(tx, {
-      code: OAKLINE, name: 'Oakline Home', short: 'oakline-home', number: 2, adminId: admin.id,
+      code: OAKLINE, name: 'Oakline Home', short: 'oakline-home', number: 2, adminId: admin.id, passwordHash,
       weeks: fixture.weeks, daily: fixture.daily,
     });
     // The next fee drawn in the Seller setup design.
@@ -199,8 +219,9 @@ export async function seed(database: Database): Promise<void> {
         is_newest: true, calculated_at: AS_OF,
       };
     }));
+    await addNovember(tx, oakline);
     await addSeller(tx, {
-      code: KESAR, name: 'Kesar Kitchenware', short: 'kesar-kitchenware', number: 3, adminId: admin.id,
+      code: KESAR, name: 'Kesar Kitchenware', short: 'kesar-kitchenware', number: 3, adminId: admin.id, passwordHash,
       weeks: kesarWeeks, daily: [],
     });
   });

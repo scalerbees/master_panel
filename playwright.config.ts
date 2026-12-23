@@ -10,7 +10,8 @@ export default defineConfig({
     { name: 'phone', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: `npm run build && npm run start -- -p ${port}`,
+    command: `npm run db:migrate && npm run db:seed && npm run build && npm run start -- -p ${port}`,
+    env: { PANEL_DEMO_TIME: '2026-12-23T14:00:00+05:30' },
     url: `http://127.0.0.1:${port}`,
     timeout: 180_000,
   },
