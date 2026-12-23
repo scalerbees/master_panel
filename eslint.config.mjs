@@ -21,11 +21,19 @@ const config = [
   },
   {
     // Screens read our own database. They never call Shopify, AiShyp or an ad platform (B06).
-    // M5 adds one named exception, for Check access and Check connection.
     files: ['src/app/**', 'src/components/**'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [
-        { group: sources, message: 'Screens never call Shopify, AiShyp or an ad platform (B06).' },
+        { group: [...sources, '**/jobs/**'], message: 'Screens never call Shopify, AiShyp or an ad platform (B06).' },
+      ] }],
+    },
+  },
+  {
+    // The one exception: Check access, Check connection and starting the worker, for team admins only.
+    files: ['src/app/team/sellers/actions.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [
+        { group: [...sources, '**/jobs/pull-*', '**/jobs/refresh*'], message: 'Use src/jobs/checks.ts (B06).' },
       ] }],
     },
   },

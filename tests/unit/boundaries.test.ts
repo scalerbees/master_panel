@@ -27,6 +27,12 @@ describe('what each part of the code may reach', () => {
     expect(await brokenRules('src/app/example.ts', code)).toContain('no-restricted-imports');
   });
 
+  it('a screen cannot reach a source through a job, except the setup actions', async () => {
+    const code = (depth: string) => `import { checkShopify } from '${depth}jobs/checks.ts';\nvoid checkShopify(1);\n`;
+    expect(await brokenRules('src/app/example.ts', code('../'))).toContain('no-restricted-imports');
+    expect(await brokenRules('src/app/team/sellers/actions.ts', code('../../../'))).toEqual([]);
+  });
+
   it('a job can use a connector', async () => {
     const code = "import { orders } from '../connectors/shopify/index.ts';\norders();\n";
     expect(await brokenRules('src/jobs/example.ts', code)).toEqual([]);

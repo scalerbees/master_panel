@@ -35,8 +35,17 @@ function rowsOf(kind: PeriodKind, periods: SavedPeriod[]): (string | number)[][]
   });
 }
 
+/** Text that a spreadsheet would run as a formula gets a quote mark in front. */
+export function csvText(rows: (string | number)[][]): string {
+  const cell = (value: string | number) => {
+    const text = typeof value === 'string' && /^[=+@\t\r]|^-(?!\d)/.test(value) ? `'${value}` : String(value);
+    return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+  };
+  return rows.map((row) => `${row.map(cell).join(',')}\r\n`).join('');
+}
+
 export function toCsv(kind: PeriodKind, periods: SavedPeriod[]): string {
-  return [[...COLUMNS], ...rowsOf(kind, periods)].map((row) => `${row.join(',')}\r\n`).join('');
+  return csvText([[...COLUMNS], ...rowsOf(kind, periods)]);
 }
 
 export async function toExcel(kind: PeriodKind, periods: SavedPeriod[]): Promise<Buffer> {

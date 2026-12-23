@@ -70,7 +70,8 @@ function WeekCard({ title, week, today, facts, link }: {
 }
 
 export default async function HomePage({ searchParams }: PageProps<'/home'>) {
-  const { seller_id } = await requireSeller();
+  const viewer = await requireSeller();
+  const { seller_id } = viewer;
   const now = panelNow();
   const today = istDay(now);
   const asked = Number((await searchParams).days);
@@ -99,7 +100,7 @@ export default async function HomePage({ searchParams }: PageProps<'/home'>) {
   }
 
   return (
-    <SellerShell page="home" seller={seller} updated={updated_at} now={now}>
+    <SellerShell page="home" viewer={viewer} seller={seller} updated={updated_at} now={now}>
       <section className="bg-ink bg-[radial-gradient(70%_90%_at_85%_0%,rgba(233,188,85,.16),transparent_60%)] text-white">
         <div className="mx-auto max-w-page px-5 pt-9 pb-12 sm:px-8 sm:pt-14 sm:pb-[72px]">
           <p className="text-sm font-bold tracking-[0.08em] text-gold uppercase">{fullDate(today)}</p>

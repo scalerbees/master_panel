@@ -1,0 +1,32 @@
+# Starts the worker at the times of SPEC.md section 12. The worker itself looks which jobs are due, so a late start does no harm.
+# It does nothing until the variable PANEL_LIVE is "yes" (docs/RUNBOOK.md).
+name: Data refresh
+on:
+  schedule: # these times are UTC
+    - cron: '30 2-17 * * *' # 8:00 AM to 11:00 PM in India, every hour
+    - cron: '0 2 * * *' # 7:30 AM: product costs
+    - cron: '0 19 * * *' # 12:30 AM: closing a week or a month
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: worker
+jobs:
+  worker:
+    if: vars.PANEL_LIVE == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+      - run: npm run worker
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+          SECRETS_ENCRYPTION_KEY: ${{ secrets.SECRETS_ENCRYPTION_KEY }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          AISHYP_PRODUCTION_API_KEY: ${{ secrets.AISHYP_PRODUCTION_API_KEY }}

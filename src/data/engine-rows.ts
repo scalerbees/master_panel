@@ -49,7 +49,8 @@ export async function readAdSpend(tx: Transaction, sellerId: number, firstDay: s
 
 export async function readRates(tx: Transaction, sellerId: number): Promise<SellerRates> {
   const rows = await tx.select().from(t.sellerSettings).where(eq(t.sellerSettings.seller_id, sellerId));
-  const of = (setting: string) => rows.filter((row) => row.setting === setting)
-    .map((row) => ({ starts_on: row.starts_on, value: row.value }));
+  // The first rate also covers the days before it, so the whole week and month of the went-live date can be calculated (B21).
+  const of = (setting: string) => rows.filter((row) => row.setting === setting).sort((a, b) => (a.starts_on < b.starts_on ? -1 : 1))
+    .map((row, i) => ({ starts_on: i === 0 ? '2000-01-01' : row.starts_on, value: row.value }));
   return { flat_shipping_fee: of('flat_shipping_fee'), commission_rate: of('commission_rate') };
 }

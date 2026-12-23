@@ -5,7 +5,7 @@ A web panel that shows each D2C seller the weekly and monthly profit and loss of
 - **Owner**: the Scalerbees team. They decide business rules.
 - **Seller**: a D2C brand that Scalerbees runs marketing and shipping for.
 - **Stack**: Next.js with TypeScript, PostgreSQL, and a worker process for scheduled jobs. The owner chose it (N07). The libraries are in SPEC.md section 17.
-- **Hosting**: free services to begin with: Google Cloud Run and Neon (B45).
+- **Hosting**: free services that need no payment card: Render for the app, Neon for the database, a GitHub Actions timer for the worker (B45). Nothing in the code depends on one host.
 
 ## What is in docs/
 
@@ -14,6 +14,7 @@ A web panel that shows each D2C seller the weekly and monthly profit and loss of
 | `docs/SPEC.md` | The source of truth. Read the sections that apply before changing anything. |
 | `docs/design/` | The seven screens as static HTML with sample data, a README that lists them, and `tokens.css`. Match them; rebuild them in the app's own components. |
 | `docs/fixtures/pnl_fixtures.json` | The test data of SPEC.md section 15 as JSON. |
+| `docs/RUNBOOK.md` | Putting the panel online, adding a seller, backing up, and what to do when something fails. |
 | `docs/DECISIONS.md` | Decisions made during the build. Add to it; never rewrite an entry. |
 | `docs/Seller_PnL_Build_Spec_v1.1.xlsx` | The owner's readable copy of the spec. Not needed for the build. |
 
@@ -73,10 +74,12 @@ Needs Node.js 24 and Docker. Run these from the top folder.
 | See the panel with the sample sellers at http://localhost:3000 | `npm run demo` |
 | Run the app at http://localhost:3000 | `npm run dev` |
 | Run the worker once | `npm run worker` |
+| Make the first team admin login | `npm run admin:add` |
+| Show or change a setting for all sellers | `npm run setting`, or `npm run setting -- gst_rate 0.18 2027-04-01` |
 | Save cleaned sample responses from a live source (uses the keys in `.env`) | `npm run samples -- shopify`, `npm run samples -- meta`, or `npm run samples -- aishyp AWB:ORDER` |
 | Run code checks and tests (needs the database) | `npm run check` |
 | Run the screen tests, desktop and phone | `npx playwright install chromium` once, then `npm run test:screens` |
 | Make a migration after changing `src/db/schema.ts` | `npm run db:generate` |
 | Stop the database | `npm run db:down` |
 
-Where things live: screens in `src/app/`, the calculation engine in `src/engine/`, the rows it reads in `src/data/engine-rows.ts`, source connectors in `src/connectors/`, jobs in `src/jobs/`, tables and migrations in `src/db/`. Every query for one seller goes through `asSeller` or `asJob` in `src/data/seller-scope.ts`; a new table with a `seller_id` needs the `one_seller` rule in its migration (a test checks this). The code checker refuses a database or network import inside `src/engine/`, and a connector import inside a screen.
+Where things live: screens in `src/app/`, the calculation engine in `src/engine/`, the rows it reads in `src/data/engine-rows.ts`, source connectors in `src/connectors/`, jobs in `src/jobs/`, tables and migrations in `src/db/`. Every query for one seller goes through `asSeller` or `asJob` in `src/data/seller-scope.ts`; a new table with a `seller_id` needs the `one_seller` rule in its migration (a test checks this). What a page shows is read in `src/data/`; pages of the team use `team-pages.ts`, `seller-setup.ts` and `admin.ts`. Every page, download and action starts with `requireSeller`, `requireTeam` or `requireAdmin` (a test checks this). The code checker refuses a database or network import inside `src/engine/`, and a connector or job import inside a screen, except for the setup actions.

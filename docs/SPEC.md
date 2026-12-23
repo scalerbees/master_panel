@@ -860,7 +860,7 @@ The panel uses only `track` and `get_order_by_uuid`. It must never call the requ
 | AiShyp | The x-api-key for the production server and for the test server, and each seller's customer_code. | From the API doc (A00, A11). |
 | Meta | An access token with the ads_read permission that can read every linked ad account, and each ad account ID. | Meta's Insights page lists ads_read. Reading ad accounts that another business owns may need advanced access (FB04). |
 | Google Ads | Nothing yet. | Later (Q21). |
-| Hosting | A database address, a secret for login sessions, and a key for encrypting stored secrets and tokens. | Google Cloud Run and Neon (B45). |
+| Hosting | A database address, a secret for login sessions, and a key for encrypting stored secrets and tokens. | Render and Neon (B45). |
 
 ## 11. Database
 
@@ -998,7 +998,7 @@ Section 9 lists everything else that Seller setup holds.
 | B18 | Seller setup data | Only team admins open or change Seller setup. A seller's own panel does not show it. PAN and KYC documents are not collected. Every change is written to the audit log with the old value, the new value and who made it. | N04, N09 |
 | B19 | Seller ID | Made by the panel when a seller is created: SB- and eight characters drawn at random from 0 to 9 and A to Z without I, L, O and U, shown as SB-7K4M-2QXP. Unique, never changed, never reused. Login accepts it in any letter case, with or without the dashes. | N05 |
 | B20 | Shopify access | Before a pull, use the saved access token if it has more than an hour left; otherwise ask Shopify for a new one with the seller's stored client ID and secret (S13). A failed request marks the connection as failed and raises a data-health note. | N10 |
-| B21 | Where the P&L starts | Orders are pulled from the day the store was created (Q43). The P&L, History and exports start with the week and the month that hold the went-live date. Earlier periods are not calculated or shown. | Plan, 23 Dec 2026 |
+| B21 | Where the P&L starts | Orders are pulled from the day the store was created (Q43). The P&L, History and exports start with the week and the month that hold the went-live date. Earlier periods are not calculated or shown. The first shipping fee and commission also cover the days of that week and month before the went-live date. | Plan, 23 Dec 2026 |
 | B22 | Estimated refund | Until the ledger holds a line for an AWB cancelled before pickup, a refund equal to the flat fee charged for that AWB is counted in Shipping Adjusted and marked as estimated. The first real ledger line for that AWB replaces it (O3). | Plan, 23 Dec 2026 |
 | B23 | The seller's price in Shipping Adjusted | The refund for an AWB cancelled before pickup is the full flat fee the seller was charged, whatever AiShyp refunded Scalerbees. Weight-difference charges, compensation and other ledger lines are passed on at the ledger amount. | Plan, 23 Dec 2026 |
 | B24 | A rate that changes inside a period | Each AWB is charged the flat fee in force on its order's created date, and a delivered order pays the commission in force on its created date (B10). In a predicted period, predicted Total Sales is split between the rates by each rate's share of Gross Revenue. With one rate in force the formulas of 5.4.2 are unchanged. | Plan, 23 Dec 2026 |
@@ -1022,7 +1022,7 @@ Section 9 lists everything else that Seller setup holds.
 | B42 | Admin page | One plain page for team admins, built from the same parts: team logins, the AiShyp status table and the audit log. The settings kept as one value for all sellers (section 13) are changed by a command. | Plan, 23 Dec 2026 |
 | B43 | Team sign-in | A team member signs in with an e-mail address and a password. | Plan, 23 Dec 2026 |
 | B44 | Monthly test data | Section 15 has none. The worked December example in `docs/fixtures/monthly_example.json`, approved by the owner on 23 Dec 2026, is a test like section 15. | Plan, 23 Dec 2026 |
-| B45 | Hosting and the worker | Free services to begin with: the app and the worker on Google Cloud Run in Mumbai, the database on Neon in Singapore. A timer (Cloud Scheduler) starts the worker, which runs the jobs that are due and stops, so the database can sleep. Move to paid when the database passes 800 MB or 80 compute-hours in a month, when slow first pages bother sellers, or when sellers rely on the panel daily (O8). | Plan, 23 Dec 2026 |
+| B45 | Hosting and the worker | Free services that need no payment card. The database is Neon in Singapore, on PostgreSQL 18. The app runs on Render's free plan in Singapore, chosen by the owner (O8). A timer in GitHub Actions starts the worker at the times of section 12. The worker runs the jobs that are due and stops, so the database can sleep, and a start that comes late or is missed is made up at the next one. Nothing in the code depends on one host. Move to paid when the database passes 800 MB or 80 compute-hours in a month, when slow first pages bother sellers, or when sellers rely on the panel daily (O8). | Plan, 23 Dec 2026; changed by the owner on 24 Dec 2026 |
 
 ## 15. Test data and checks
 
@@ -1234,7 +1234,7 @@ Every question put to the owner is answered (Appendix A). O8 is closed; the othe
 | O5 | Orders | More than one AWB per order | Not expected for now (Q08). | Shipments are stored one row per AWB. The P&L uses the newest AWB that is not cancelled and flags orders with more than one. | The owner decides how split parcels and re-shipments count. |
 | O6 | Prediction | The owner's RTO prediction logic | The average of W-3 to W-6 stands in (Q29, F06). | Prediction is one replaceable function. Each prediction is saved with its method and inputs. | The owner shares the logic. |
 | O7 | Data sources | Shopify field paths and app permissions | Item price and variant paths, the pincode field and the ad account time zone field were not checked field by field (S08, S11, FB03). How a store is connected is decided (N10, S13). Checked on 23 Dec 2026: Shopify's access-scopes page says an app made in a merchant's own organisation for its own stores needs no approval for read_all_orders. | Confirm against the current API reference while writing the queries. Connect the first store by the steps in section 9.1 and note anything Shopify asks for on the way. | Queries run against a real store. |
-| O8 | Build | Hosting | Closed on 23 Dec 2026: free services to begin with, paid later (B45). | Nothing. | Closed. |
+| O8 | Build | Hosting | Settled on 24 Dec 2026: Render's free plan in Singapore for the app, Neon in Singapore for the database, GitHub Actions for the timer. Google Cloud is out because it asks for a payment card. | Built (`render.yaml`, `.github/workflows/worker.yml`, `docs/RUNBOOK.md`). | None. |
 
 ## 17. Stack and build order
 
@@ -1254,7 +1254,7 @@ The owner chose Next.js with TypeScript, PostgreSQL and a worker process for the
 | Graphs | SVG drawn by hand | Only two graphs are needed. |
 | Excel export | write-excel-file | Small and maintained. |
 | Tests | Vitest and Playwright | The numbers in section 15 become the tests; Playwright opens the pages at desktop and phone width. |
-| Hosting | Google Cloud Run and Neon, on their free plans | B45. |
+| Hosting | Render and Neon, on their free plans, with a GitHub Actions timer | B45. |
 
 | # | Milestone | What is built | Done when |
 |---|---|---|---|

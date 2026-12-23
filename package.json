@@ -18,6 +18,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "admin:add": "node --env-file-if-exists=.env scripts/add-admin.ts",
+    "setting": "node --env-file-if-exists=.env scripts/change-setting.ts",
     "samples": "node --env-file-if-exists=.env scripts/pull-samples.ts",
     "worker": "node --env-file-if-exists=.env src/worker/main.ts",
     "lint": "eslint .",

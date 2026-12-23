@@ -537,7 +537,7 @@ export const syncRuns = pgTable('sync_runs', {
 }, (t) => [
   index('sync_runs_seller_job').on(t.seller_id, t.job, t.started_at),
   check('sync_runs_trigger', oneOf(t.trigger, ['schedule', 'manual', 'onboarding'])),
-  check('sync_runs_status', oneOf(t.status, ['running', 'succeeded', 'failed'])),
+  check('sync_runs_status', oneOf(t.status, ['queued', 'running', 'succeeded', 'failed'])),
 ]);
 
 /** Kept when a user or a seller is removed, so it names both in words as well. */

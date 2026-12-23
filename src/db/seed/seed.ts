@@ -6,6 +6,7 @@ import { hashPassword } from '../../auth/password.ts';
 import { readAdSpend, readOrders, readRates } from '../../data/engine-rows.ts';
 import { aggregate } from '../../engine/aggregate.ts';
 import { computePnl } from '../../engine/compute.ts';
+import { recalculate } from '../../jobs/recalculate.ts';
 import type { Database, Transaction } from '../client.ts';
 import * as t from '../schema.ts';
 import { addDays, makeSample, type SampleDay, type SampleOrder, type SampleWeek } from './sample-orders.ts';
@@ -184,7 +185,7 @@ export async function seed(database: Database): Promise<void> {
     readFileSync(new URL('../../../docs/fixtures/pnl_fixtures.json', import.meta.url), 'utf8'),
   );
   const passwordHash = await hashPassword(SAMPLE_PASSWORD);
-  await database.transaction(async (tx) => {
+  const kesar = await database.transaction(async (tx) => {
     await tx.delete(t.sellers).where(inArray(t.sellers.code, [OAKLINE, KESAR]));
     await tx.delete(t.users).where(inArray(t.users.login_name, SAMPLE_LOGINS));
     const [admin] = await tx.insert(t.users).values([
@@ -220,9 +221,10 @@ export async function seed(database: Database): Promise<void> {
       };
     }));
     await addNovember(tx, oakline);
-    await addSeller(tx, {
+    return addSeller(tx, {
       code: KESAR, name: 'Kesar Kitchenware', short: 'kesar-kitchenware', number: 3, adminId: admin.id, passwordHash,
       weeks: kesarWeeks, daily: [],
     });
   });
+  await recalculate(database, kesar, null, AS_OF);
 }

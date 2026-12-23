@@ -13,7 +13,7 @@ export async function signInAction(_before: SignInState, form: FormData): Promis
   if (!login.trim() || !password) return { login, error: 'Fill in both fields to sign in.' };
   if (password.length > 200) return { login, error: 'That ID and password do not match. Check both and try again.' };
 
-  // Google Cloud Run adds the caller's address last. Anything before it could be made up.
+  // The host adds the address it saw last. Anything before it could be made up. It is only written in the log.
   const ip = (await headers()).get('x-forwarded-for')?.split(',').at(-1)?.trim();
   const result = await signIn({ login, password, keep: form.get('keep') === 'on', ip });
   if (!result.ok) {

@@ -1,25 +1,33 @@
 // What a seller's pages read: saved results only (B06), always for one seller (B05).
-import { and, asc, between, desc, eq, inArray, lte } from 'drizzle-orm';
+import { and, asc, between, desc, eq, inArray, lte, max } from 'drizzle-orm';
 import { getDatabase } from '../db/client.ts';
 import * as t from '../db/schema.ts';
 import { asSeller } from './seller-scope.ts';
 
-export interface SellerCard { code: string; display_name: string; went_live_on: string }
+export interface SellerCard { code: string; display_name: string; went_live_on: string; picture: string | null }
 
-const FULL_REFRESH = ['full_refresh', 'sample_data'];
+const FULL_REFRESH = ['full_refresh', 'backfill', 'week_close', 'month_close', 'sample_data'];
 
-/** The seller's name and the time shown at the top: the last full refresh, or on Home the last light pull too (B38). */
+export const pictureUrl = (bytes: Buffer | null, type: string | null) => (bytes && type ? `data:${type};base64,${bytes.toString('base64')}` : null);
+
+/**
+ * The seller's name and the time shown at the top: the last full refresh, or on Home the last light pull too (B38).
+ * When one source has failed since, it is the time of the source that is furthest behind.
+ */
 export function readSeller(sellerId: number, page: 'home' | 'other') {
   return asSeller(sellerId, async (tx) => {
     const [seller] = await tx.select({
       code: t.sellers.code, display_name: t.sellers.display_name, went_live_on: t.sellers.went_live_on,
+      picture: t.sellers.profile_picture, picture_type: t.sellers.profile_picture_type,
     }).from(t.sellers).where(eq(t.sellers.id, sellerId));
-    const [run] = await tx.select({ finished_at: t.syncRuns.finished_at }).from(t.syncRuns)
+    const runs = await tx.select({ finished_at: max(t.syncRuns.finished_at) }).from(t.syncRuns)
       .where(and(eq(t.syncRuns.seller_id, sellerId), eq(t.syncRuns.status, 'succeeded'),
         inArray(t.syncRuns.job, page === 'home' ? [...FULL_REFRESH, 'light_pull'] : FULL_REFRESH)))
-      .orderBy(desc(t.syncRuns.finished_at)).limit(1);
+      .groupBy(t.syncRuns.source);
     if (!seller) throw new Error('This seller does not exist.');
-    return { seller: seller as SellerCard, updated_at: run?.finished_at ?? null };
+    const { picture, picture_type, ...card } = seller;
+    const updated_at = runs.reduce<Date | null>((oldest, { finished_at }) => (finished_at && (!oldest || finished_at < oldest) ? finished_at : oldest), null);
+    return { seller: { ...card, picture: pictureUrl(picture, picture_type) } as SellerCard, updated_at };
   });
 }
 
@@ -66,13 +74,13 @@ export async function readGstRate(day: string): Promise<string> {
 }
 
 /** Every export is kept in the exports list and in the audit log (A4). */
-export function recordExport(sellerId: number, by: { user_id: number; name: string; role: string }, file: {
+export function recordExport(sellerId: number, by: { user_id: number; name: string; role: string; view_as: number | null }, file: {
   period_type: PeriodKind; period_from: string | null; period_to: string | null; format: string; file_name: string; rows_written: number;
 }, sellerCode: string) {
   return asSeller(sellerId, async (tx) => {
     await tx.insert(t.exportsTable).values({ user_id: by.user_id, seller_id: sellerId, ...file });
     await tx.insert(t.auditLog).values({
-      user_id: by.user_id, user_name: by.name, role: by.role, action: 'export', seller_id: sellerId, seller_code: sellerCode, detail: file,
+      user_id: by.user_id, user_name: by.name, role: by.role, action: 'export', seller_id: sellerId, seller_code: sellerCode, in_view_as: by.view_as !== null, detail: file,
     });
   });
 }

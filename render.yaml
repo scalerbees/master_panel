@@ -1,0 +1,22 @@
+# The app on Render's free plan. The worker is started by .github/workflows/worker.yml, so nothing here costs money.
+services:
+  - type: web
+    name: scalerbees-panel
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build && npm run db:migrate
+    startCommand: npm run start
+    healthCheckPath: /health
+    envVars: # Render asks for each value once. None of them is ever in this file.
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: SECRETS_ENCRYPTION_KEY
+        sync: false
+      - key: META_ACCESS_TOKEN
+        sync: false
+      - key: AISHYP_PRODUCTION_API_KEY
+        sync: false

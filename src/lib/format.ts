@@ -39,12 +39,18 @@ export function longDayRange(first: string, last: string): string {
   return `${Number(first.slice(8))}${sameMonth ? '' : ` ${longMonth(first)}`} – ${Number(last.slice(8))} ${longMonth(last)}`;
 }
 
-const clockTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
+const clock = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
+/** "2:00 PM" */
+export const clockTime = (moment: Date) => clock.format(moment);
+export const shortDate = part({ day: 'numeric', month: 'short', year: 'numeric' });
 /** "Updated today, 2:00 PM" */
 export function updatedAt(moment: Date | null, now: Date): string {
-  if (!moment) return 'Not updated yet';
+  return moment ? `Updated ${momentWords(moment, now)}` : 'Not updated yet';
+}
+/** "today, 2:00 PM", "yesterday, 8:04 PM" or "9 Nov 2026, 8:04 PM" */
+export function momentWords(moment: Date, now: Date): string {
   const day = istDay(moment);
   const back = Math.round((Date.parse(istDay(now)) - Date.parse(day)) / 86_400_000);
-  const when = back === 0 ? 'today' : back === 1 ? 'yesterday' : dayMonth(day);
-  return `Updated ${when}, ${clockTime.format(moment)}`;
+  const date = day.slice(0, 4) === istDay(now).slice(0, 4) ? dayMonth(day) : shortDate(day);
+  return `${back === 0 ? 'today' : back === 1 ? 'yesterday' : date}, ${clockTime(moment)}`;
 }

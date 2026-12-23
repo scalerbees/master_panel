@@ -90,7 +90,8 @@ function PnlTable({ caption, periods, rows, head, foot }: { caption: string; per
 }
 
 export default async function PnlPage({ searchParams }: PageProps<'/pnl'>) {
-  const { seller_id } = await requireSeller();
+  const viewer = await requireSeller();
+  const { seller_id } = viewer;
   const kind: PeriodKind = (await searchParams).view === 'monthly' ? 'monthly' : 'weekly';
   const weekly = kind === 'weekly';
   const now = panelNow();
@@ -108,7 +109,7 @@ export default async function PnlPage({ searchParams }: PageProps<'/pnl'>) {
   const headName = `${pinned} border-b border-line-2 bg-white pr-4 pl-6 align-bottom text-[13px] font-bold tracking-[0.08em] text-muted uppercase`;
 
   return (
-    <SellerShell page="pnl" seller={seller} updated={updated_at} now={now}>
+    <SellerShell page="pnl" viewer={viewer} seller={seller} updated={updated_at} now={now}>
       <TitleBand label={`${seller.display_name} · Profit and loss`}
         title={<>Your <Accent>profit,</Accent> {weekly ? 'week by week.' : 'month by month.'}</>}
         action={(

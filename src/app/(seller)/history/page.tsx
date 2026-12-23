@@ -44,7 +44,8 @@ function addUp(weeks: SavedPeriod[]): Sums {
 }
 
 export default async function HistoryPage() {
-  const { seller_id } = await requireSeller();
+  const viewer = await requireSeller();
+  const { seller_id } = viewer;
   const now = panelNow();
   const today = istDay(now);
   const [{ seller, updated_at }, weeks] = await Promise.all([readSeller(seller_id, 'other'), readPeriods(seller_id, 'weekly')]);
@@ -54,7 +55,7 @@ export default async function HistoryPage() {
   const lastDay = addDays(running, -1);
 
   return (
-    <SellerShell page="history" seller={seller} updated={updated_at} now={now}>
+    <SellerShell page="history" viewer={viewer} seller={seller} updated={updated_at} now={now}>
       <TitleBand label={`${seller.display_name} · History`} title={<>Every week, <Accent>on record.</Accent></>}>
         All weeks since your store went live with Scalerbees on {longDate(seller.went_live_on)}, newest first.
       </TitleBand>

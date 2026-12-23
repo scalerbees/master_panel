@@ -19,7 +19,13 @@ export interface OrderWindow {
 export interface ShopifyConnector {
   /** Yields one page of orders at a time, oldest first, each with all its items. */
   orders(window: OrderWindow, pageSize?: number): AsyncGenerator<ShopifyOrder[]>;
+  /** Yields the present cost of every variant, a page at a time. */
+  variantCosts(): AsyncGenerator<VariantCost[]>;
+  shop(): Promise<Shop>;
 }
+export interface VariantCost { variant_id: string; unit_cost: string | null; currency: string }
+/** Permissions are read from Shopify, so they are also known for a store with an existing app token. */
+export interface Shop { name: string; created_at: Date; currency: string; time_zone: string; permissions: string[] }
 
 /** Accepts "my-store", "my-store.myshopify.com" or the full address. */
 export function shopifyOrigin(store: string): string {
@@ -96,12 +102,31 @@ const MORE_ITEMS_QUERY = `query PanelOrderItems($id: ID!, $after: String) {
   order(id: $id) { lineItems(first: 100, after: $after) {${ITEMS}} }
 }`;
 
+const VARIANTS_QUERY = `query PanelVariantCosts($after: String) {
+  productVariants(first: 100, after: $after) {
+    pageInfo { hasNextPage endCursor }
+    nodes { id inventoryItem { unitCost { amount currencyCode } } }
+  }
+}`;
+
+const SHOP_QUERY = `query PanelShop {
+  shop { name createdAt currencyCode ianaTimezone }
+  currentAppInstallation { accessScopes { handle } }
+}`;
+
 const pageInfo = z.object({ hasNextPage: z.boolean(), endCursor: z.string().nullable() });
 const items = z.object({ pageInfo, nodes: z.array(z.unknown()) });
 const ordersData = z.object({
   orders: z.object({ pageInfo, nodes: z.array(z.looseObject({ id: z.string(), name: z.string(), lineItems: items })) }),
 });
 const moreItemsData = z.object({ order: z.object({ lineItems: items }).nullable() });
+const variantsData = z.object({ productVariants: z.object({ pageInfo, nodes: z.array(z.object({
+  id: z.string(), inventoryItem: z.object({ unitCost: z.object({ amount: z.string(), currencyCode: z.string() }).nullable() }).nullable(),
+})) }) });
+const shopData = z.object({
+  shop: z.object({ name: z.string(), createdAt: z.iso.datetime({ offset: true }), currencyCode: z.string(), ianaTimezone: z.string() }),
+  currentAppInstallation: z.object({ accessScopes: z.array(z.object({ handle: z.string() })) }),
+});
 const graphqlError = z.array(z.looseObject({
   message: z.string(), extensions: z.looseObject({ code: z.string().optional() }).optional(),
 }));
@@ -170,6 +195,24 @@ export function shopifyConnector(
         if (!orders.pageInfo.hasNextPage) return;
         after = orders.pageInfo.endCursor;
       }
+    },
+    async *variantCosts() {
+      let after: string | null = null;
+      for (;;) {
+        const { productVariants }: z.infer<typeof variantsData> = await ask(VARIANTS_QUERY, { after }, variantsData);
+        yield productVariants.nodes.map(({ id, inventoryItem }) => ({
+          variant_id: id, unit_cost: inventoryItem?.unitCost?.amount ?? null, currency: inventoryItem?.unitCost?.currencyCode ?? 'INR',
+        }));
+        if (!productVariants.pageInfo.hasNextPage) return;
+        after = productVariants.pageInfo.endCursor;
+      }
+    },
+    async shop() {
+      const { shop, currentAppInstallation } = await ask(SHOP_QUERY, {}, shopData);
+      return {
+        name: shop.name, created_at: new Date(shop.createdAt), currency: shop.currencyCode, time_zone: shop.ianaTimezone,
+        permissions: currentAppInstallation.accessScopes.map(({ handle }) => handle),
+      };
     },
   };
 }

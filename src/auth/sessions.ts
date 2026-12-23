@@ -1,6 +1,7 @@
 // Sign in, stay signed in, sign out (SPEC.md section 3; B39). Only a hash of the cookie is stored.
-import { createHash, randomBytes } from 'node:crypto';
+import { createHmac, randomBytes } from 'node:crypto';
 import { and, eq, gt, sql } from 'drizzle-orm';
+import { readEnv } from '../config/env.ts';
 import { type Database, getDatabase } from '../db/client.ts';
 import * as t from '../db/schema.ts';
 import { toLoginName } from './login-name.ts';
@@ -12,7 +13,7 @@ export const KEEP_SIGNED_IN = 30 * 24 * HOUR;
 const WRONG_TRIES = 5;
 const LOCK_MINUTES = 15;
 
-const hashOf = (token: string) => createHash('sha256').update(token).digest('hex');
+const hashOf = (token: string) => createHmac('sha256', readEnv().SESSION_SECRET).update(token).digest('hex');
 
 export interface SignedIn {
   user_id: number;
@@ -20,6 +21,8 @@ export interface SignedIn {
   role: 'seller' | 'team' | 'admin';
   /** Set for a seller's login, empty for the team. */
   seller_id: number | null;
+  /** The seller a team member has open in view-as (A3). Empty for a seller's login. */
+  view_as: number | null;
 }
 
 export type SignInResult =
@@ -64,7 +67,7 @@ export async function signIn(
 
 export async function readSession(token: string, database: Database = getDatabase(), now = new Date()): Promise<SignedIn | null> {
   const [found] = await database.select({
-    user_id: t.users.id, name: t.users.name, role: t.users.role, seller_id: t.users.seller_id,
+    user_id: t.users.id, name: t.users.name, role: t.users.role, seller_id: t.users.seller_id, view_as: t.sessions.view_as_seller_id,
     keep: t.sessions.keep_signed_in, last_seen_at: t.sessions.last_seen_at,
   }).from(t.sessions).innerJoin(t.users, eq(t.users.id, t.sessions.user_id))
     .where(and(eq(t.sessions.token_hash, hashOf(token)), gt(t.sessions.expires_at, now), eq(t.users.status, 'active')));
@@ -76,9 +79,27 @@ export async function readSession(token: string, database: Database = getDatabas
       .set({ last_seen_at: now, ...(keep ? {} : { expires_at: new Date(now.getTime() + IDLE) }) })
       .where(eq(t.sessions.token_hash, hashOf(token)));
   }
-  return { ...user, role: role as SignedIn['role'] };
+  return { ...user, view_as: role === 'seller' ? null : user.view_as, role: role as SignedIn['role'] };
+}
+
+/** Opens a seller's panel for a team member, and logs it (A3, A4). */
+export async function startViewAs(token: string, user: SignedIn, sellerCode: string, database: Database = getDatabase()): Promise<boolean> {
+  if (user.role === 'seller') return false;
+  return database.transaction(async (tx) => {
+    const [seller] = await tx.select({ id: t.sellers.id, code: t.sellers.code }).from(t.sellers).where(eq(t.sellers.code, sellerCode));
+    if (!seller) return false;
+    await tx.update(t.sessions).set({ view_as_seller_id: seller.id })
+      .where(and(eq(t.sessions.token_hash, hashOf(token)), eq(t.sessions.user_id, user.user_id)));
+    await tx.insert(t.auditLog).values({
+      user_id: user.user_id, user_name: user.name, role: user.role, action: 'view_as', seller_id: seller.id, seller_code: seller.code, in_view_as: true });
+    return true;
+  });
 }
 
 export async function endSession(token: string, database: Database = getDatabase()): Promise<void> {
   await database.delete(t.sessions).where(eq(t.sessions.token_hash, hashOf(token)));
+}
+
+export async function leaveViewAs(token: string, database: Database = getDatabase()): Promise<void> {
+  await database.update(t.sessions).set({ view_as_seller_id: null }).where(eq(t.sessions.token_hash, hashOf(token)));
 }
