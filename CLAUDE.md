@@ -69,6 +69,7 @@ Needs Node.js 24 and Docker. Run these from the top folder.
 | Start the database on this computer | `npm run db:up` |
 | Run migrations | `npm run db:migrate` |
 | Load the two sample sellers | `npm run db:seed` |
+| Look through the tables in a browser | `npm run db:browse` |
 | Run the app at http://localhost:3000 | `npm run dev` |
 | Run the worker once | `npm run worker` |
 | Run code checks and tests (needs the database) | `npm run check` |
