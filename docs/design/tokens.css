@@ -1,0 +1,37 @@
+/* Scalerbees seller panel: design tokens. The same values as SPEC.md section 4.2. */
+:root {
+  --ink: #0E2A20;             /* Top bar, title band, total rows, main text. */
+  --ink-2: #16382B;           /* Cards on the dark band; the active menu pill. */
+  --gold: #E9BC55;            /* Main buttons, the highlighted card, accents on dark, the view-as strip. */
+  --gold-text: #8A6508;       /* Gold text on a light background, such as the accent word in a heading. */
+  --gold-soft: #FBF4E1;       /* Tint behind predicted columns and rows. */
+  --gold-chip: #F3DFA6;       /* Background of the Predicted chip. Its text is 4A3604. */
+  --gold-chip-text: #4A3604;  /* Text on the Predicted chip. */
+  --paper: #F2F5F1;           /* Page background. */
+  --white: #FFFFFF;           /* Cards and tables. */
+  --line: #E1E6DF;            /* Hairlines between rows and around cards. */
+  --line-2: #BFCABF;          /* Stronger lines: under table headers, around inputs. */
+  --muted: #5F6961;           /* Secondary text on light backgrounds. */
+  --on-dark: #D5DED7;         /* Body text on the dark band. */
+  --muted-on-dark: #9DB0A4;   /* Secondary text on the dark band. */
+  --settled-chip: #E3EDE6;    /* Background of the Settled chip. */
+  --loss: #B3261E;            /* A negative net profit on light. On the dark total row use FF9C8C. */
+  --loss-on-dark: #FF9C8C;    /* A negative net profit on the dark total row. */
+  --chart-revenue: #0F7A54;   /* Gross revenue line and order bars. */
+  --chart-spend: #B8821F;     /* Ad spend line. */
+  --health-ok: #188038;       /* Data-health dot: up to date. */
+  --health-check: #B8821F;    /* Data-health dot: needs a look. */
+  --health-failed: #C5221F;   /* Data-health dot: failed. */
+
+  --font-text: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, serif;
+
+  --radius-card: 20px;
+  --radius-tile: 16px;
+  --radius-field: 12px;
+  --radius-pill: 999px;
+  --page-max: 1240px;      /* content width; 32px side padding */
+  --field-height: 52px;
+  --button-height: 52px;   /* main buttons; small buttons 44px */
+  --touch-min: 44px;
+}

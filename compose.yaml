@@ -1,0 +1,19 @@
+# The database on your own computer. It holds sample data only, so the password is not a secret.
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: panel
+      POSTGRES_PASSWORD: panel
+      POSTGRES_DB: panel
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - panel-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U panel -d panel -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  panel-db:

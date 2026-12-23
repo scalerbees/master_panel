@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller setup · Scalerbees seller panel (design reference)</title>
+<!-- Static design reference with sample data. Exported from the design canvas on 23 Dec 2026.
+     Match its layout, colours, type and wording; rebuild it in the app's own components. See README.md. -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E2A20}a:hover{color:#8A6508}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</head>
+<body>
+<div style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20; background: #F2F5F1; font-variant-numeric: tabular-nums">
+<header style="background: #0E2A20; color: #fff; border-bottom: 1px solid rgba(255,255,255,.13)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px">
+<a href="master.html" style="display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: -0.5px; min-height: 44px">
+<svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="4" y="34" width="11" height="11" rx="2" fill="#fff" fill-opacity=".6"></rect><rect x="18.5" y="34" width="11" height="6" rx="2" fill="#fff" fill-opacity=".6"></rect><rect x="33" y="3" width="11" height="25" rx="2" fill="#E9BC55"></rect><rect x="1" y="26" width="46" height="5" rx="2" fill="#fff"></rect></svg>
+Scalerbees <span style="padding: 3px 10px; border-radius: 999px; background: #E9BC55; color: #0E2A20; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase">Team</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="master.html" style="padding: 12px 18px; border-radius: 999px; text-decoration: none; font-size: 15px; line-height: 20px; color: #D5DED7; font-weight: 500">All sellers</a>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px">
+<span style="font-size: 14px; color: #9DB0A4">Updated today, 2:00 PM</span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; font-size: 14px; font-weight: 600"><span style="width: 28px; height: 28px; border-radius: 999px; background: #E9BC55; color: #0E2A20; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">ST</span>Scalerbees team <span style="color: #9DB0A4; font-weight: 500">Admin</span></span>
+<a href="login.html" style="padding: 12px 4px; color: #D5DED7; font-size: 14px; font-weight: 500; line-height: 20px">Sign out</a>
+</div>
+</div>
+</header>
+<section style="background: radial-gradient(70% 120% at 88% 0%, rgba(233,188,85,.15), transparent 60%) #0E2A20; color: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 44px 32px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #E9BC55">Scalerbees team · Seller setup</p>
+<h1 style="margin: 14px 0 0; font-size: clamp(36px, 4.2vw, 52px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05">One seller, <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #E9BC55">every detail.</span></h1>
+<p style="margin: 14px 0 0; max-width: 640px; font-size: 17px; line-height: 1.5; color: #D5DED7">Who to reach, what they are charged, and where their numbers come from. Fill it in once at onboarding; change it here when something changes.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="pnl-view-as.html" style="min-height: 52px; box-sizing: border-box; padding: 0 22px; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; background: #16382B; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px">Open panel <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<button type="button" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #E9BC55; color: #0E2A20; font: 650 15px 'Hanken Grotesk', system-ui, sans-serif; display: flex; align-items: center; gap: 10px; cursor: pointer">Save changes</button>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding: 18px 22px; background: #16382B; border: 1px solid rgba(255,255,255,.13); border-radius: 20px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 999px; background: #E9BC55; color: #0E2A20; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">OH</span>
+<div>
+<div style="font-size: 18px; font-weight: 600; letter-spacing: -0.01em">Oakline Home</div>
+<div style="margin-top: 2px; font-size: 14px; color: #9DB0A4">Seller ID SB-7K4M-2QXP</div>
+</div>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 14px; color: #D5DED7">
+<span><span style="color: #9DB0A4">Live since</span> 9 Nov 2026</span>
+<span><span style="color: #9DB0A4">Last change</span> 23 Dec 2026, by Ananya R.</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="display: flex; color: #E9BC55"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>All sources up to date</span>
+</div>
+</div>
+</div>
+</section>
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 72px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 32px">
+<nav aria-label="Sections" style="flex: 0 1 264px; min-width: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 8px 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5F6961">Sections</p>
+<a href="#s1" aria-current="true" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; text-decoration: none; color: #0E2A20; font-size: 15px; font-weight: 600; background: #fff; box-shadow: 0 0 0 1px #E1E6DF"><span style="flex: none; box-sizing: border-box; width: 26px; height: 26px; border-radius: 999px; background: #0E2A20; color: #E9BC55; border: 1px solid #0E2A20; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">1</span>Basic details<span style="margin-left: auto; display: flex; color: #188038"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></a>
+<a href="#s2" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; text-decoration: none; color: #0E2A20; font-size: 15px; font-weight: 500; background: transparent; "><span style="flex: none; box-sizing: border-box; width: 26px; height: 26px; border-radius: 999px; background: transparent; color: #5F6961; border: 1px solid #BFCABF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">2</span>Billing and GST<span style="margin-left: auto; display: flex; color: #188038"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></a>
+<a href="#s3" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; text-decoration: none; color: #0E2A20; font-size: 15px; font-weight: 500; background: transparent; "><span style="flex: none; box-sizing: border-box; width: 26px; height: 26px; border-radius: 999px; background: transparent; color: #5F6961; border: 1px solid #BFCABF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">3</span>Marketing ad accounts<span style="margin-left: auto; width: 9px; height: 9px; margin-right: 4px; border-radius: 999px; background: #B8821F"></span></a>
+<a href="#s4" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; text-decoration: none; color: #0E2A20; font-size: 15px; font-weight: 500; background: transparent; "><span style="flex: none; box-sizing: border-box; width: 26px; height: 26px; border-radius: 999px; background: transparent; color: #5F6961; border: 1px solid #BFCABF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">4</span>Rates and commissions<span style="margin-left: auto; display: flex; color: #188038"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></a>
+<a href="#s5" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; text-decoration: none; color: #0E2A20; font-size: 15px; font-weight: 500; background: transparent; "><span style="flex: none; box-sizing: border-box; width: 26px; height: 26px; border-radius: 999px; background: transparent; color: #5F6961; border: 1px solid #BFCABF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">5</span>Login<span style="margin-left: auto; display: flex; color: #188038"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></a>
+<a href="#s6" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; text-decoration: none; color: #0E2A20; font-size: 15px; font-weight: 500; background: transparent; "><span style="flex: none; box-sizing: border-box; width: 26px; height: 26px; border-radius: 999px; background: transparent; color: #5F6961; border: 1px solid #BFCABF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">6</span>Store and shipping<span style="margin-left: auto; display: flex; color: #188038"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></a>
+<p style="margin: 16px 12px 0; font-size: 13px; line-height: 1.5; color: #5F6961">A gold dot marks a section that needs a look. Sellers never see this page.</p>
+</nav>
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section id="s1" aria-labelledby="s1-h" style="background: #fff; border: 1px solid #E1E6DF; border-radius: 20px; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 999px; background: #0E2A20; color: #E9BC55; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">1</span>
+<div>
+<h2 id="s1-h" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 32px">Basic details</h2>
+<p style="margin: 4px 0 0; max-width: 620px; font-size: 15px; line-height: 1.5; color: #5F6961">Who the seller is and how to reach them.</p>
+</div>
+</div>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px 24px">
+<div>
+<label for="f-name" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Display name</span></label>
+<input id="f-name" type="text" value="Oakline Home" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">Shown in the top bar, on All sellers and in exports.</p>
+</div>
+<div>
+<label for="f-sid" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Seller ID</span></label>
+<div style="position: relative">
+<input id="f-sid" type="text" value="SB-7K4M-2QXP" readonly style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 44px 0 16px; border: 1px solid #E1E6DF; border-radius: 12px; background: #F2F5F1; font: 600 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+<span style="position: absolute; right: 16px; top: 18px; display: flex; color: #5F6961"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">Made by the panel. It is the login name and never changes.</p>
+</div>
+<div>
+<label for="f-first" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>First name</span></label>
+<input id="f-first" type="text" value="Meera" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<label for="f-last" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Last name</span><span style="font-size: 13px; font-weight: 500; color: #5F6961">optional</span></label>
+<input id="f-last" type="text" value="Nair" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<label for="f-mail" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>E-mail</span></label>
+<input id="f-mail" type="email" value="meera@oaklinehome.example" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<label for="f-phone" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Contact number</span></label>
+<input id="f-phone" type="tel" value="+91 98765 43210" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<label for="f-wa" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>WhatsApp number</span><span style="font-size: 13px; font-weight: 500; color: #5F6961">optional</span></label>
+<input id="f-wa" type="tel" value="+91 98765 43210" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<label for="f-alt" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Additional login number</span><span style="font-size: 13px; font-weight: 500; color: #5F6961">optional</span></label>
+<input id="f-alt" type="tel" placeholder="+91" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">Kept as a second contact. It does not sign anyone in.</p>
+</div>
+<div>
+<label for="f-domain" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Custom domain</span><span style="font-size: 13px; font-weight: 500; color: #5F6961">optional</span></label>
+<input id="f-domain" type="text" value="oaklinehome.example" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span id="pm-l">Payment modes</span><span style="font-size: 13px; font-weight: 500; color: #5F6961">optional</span></div>
+<div role="group" aria-labelledby="pm-l" style="display: flex; flex-wrap: wrap; gap: 8px">
+<label for="pm-online" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500; color: #0E2A20"><input id="pm-online" type="checkbox" checked style="width: 20px; height: 20px; margin: 0; accent-color: #0E2A20">Online</label>
+<label for="pm-cod" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500; color: #0E2A20"><input id="pm-cod" type="checkbox" checked style="width: 20px; height: 20px; margin: 0; accent-color: #0E2A20">COD</label>
+<label for="pm-part" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500; color: #0E2A20"><input id="pm-part" type="checkbox" style="width: 20px; height: 20px; margin: 0; accent-color: #0E2A20">Partial COD</label>
+</div>
+</div>
+<div style="grid-column: 1 / -1">
+<label for="f-desc" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Description</span><span style="font-size: 13px; font-weight: 500; color: #5F6961">optional</span></label>
+<textarea id="f-desc" rows="2" style="box-sizing: border-box; width: 100%; min-height: 84px; padding: 14px 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px/1.5 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20; resize: vertical">Solid-wood furniture and home accents, made to order.</textarea>
+</div>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px">
+<span style="flex: none; width: 56px; height: 56px; border-radius: 999px; background: #E9BC55; color: #0E2A20; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700">OH</span>
+<div style="flex: 1 1 220px; min-width: 0">
+<div style="font-size: 14px; font-weight: 700">Profile picture <span style="font-size: 13px; font-weight: 500; color: #5F6961">optional</span></div>
+<p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">Shown beside the seller's name. Initials are used until one is added.</p>
+</div>
+<button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap">Upload a picture</button>
+</div>
+</div>
+</section>
+<section id="s2" aria-labelledby="s2-h" style="background: #fff; border: 1px solid #E1E6DF; border-radius: 20px; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 999px; background: #0E2A20; color: #E9BC55; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">2</span>
+<div>
+<h2 id="s2-h" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 32px">Billing and GST</h2>
+<p style="margin: 4px 0 0; max-width: 620px; font-size: 15px; line-height: 1.5; color: #5F6961">Used on invoices from Scalerbees. Nothing else about the company is kept.</p>
+</div>
+</div>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px 24px">
+<div>
+<label for="b-gst" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>GST number</span></label>
+<input id="b-gst" type="text" value="27ABCDE1234F1Z5" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">15 characters.</p>
+</div>
+<div>
+<label for="b-co" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Company name</span></label>
+<input id="b-co" type="text" value="Oakline Home Private Limited" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div style="grid-column: 1 / -1">
+<label for="b-addr" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Billing address</span></label>
+<input id="b-addr" type="text" value="Unit 12, Sample Industrial Estate, Andheri East" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 22px 24px">
+<div>
+<label for="b-pin" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Pincode</span></label>
+<input id="b-pin" type="text" value="400093" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<label for="b-city" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Town or city</span></label>
+<input id="b-city" type="text" value="Mumbai" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<label for="b-state" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>State</span></label>
+<input id="b-state" type="text" value="Maharashtra" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+</div>
+</div>
+</section>
+<section id="s3" aria-labelledby="s3-h" style="background: #fff; border: 1px solid #E1E6DF; border-radius: 20px; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 999px; background: #0E2A20; color: #E9BC55; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">3</span>
+<div>
+<h2 id="s3-h" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 32px">Marketing ad accounts</h2>
+<p style="margin: 4px 0 0; max-width: 620px; font-size: 15px; line-height: 1.5; color: #5F6961">The ad accounts whose spend lands in this seller's P&amp;L. Add as many as the seller runs.</p>
+</div>
+</div>
+<button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Check access</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 700">Facebook ad accounts</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px">
+<label for="a-1" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Facebook ad account 1</label>
+<div style="flex: 1 1 260px; max-width: 340px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff">
+<span style="font-size: 16px; font-weight: 500; color: #5F6961">act_</span>
+<input id="a-1" type="text" inputmode="numeric" value="102938475610482" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border-radius: 999px; background: #E3EDE6; color: #0E2A20; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 999px; background: #188038"></span>Can read</span>
+<span style="font-size: 13px; line-height: 1.45; color: #5F6961">INR · Asia/Kolkata · checked today, 2:00 PM</span>
+</div>
+<button type="button" aria-label="Remove ad account 1" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #5F6961; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px">
+<label for="a-2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Facebook ad account 2</label>
+<div style="flex: 1 1 260px; max-width: 340px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff">
+<span style="font-size: 16px; font-weight: 500; color: #5F6961">act_</span>
+<input id="a-2" type="text" inputmode="numeric" value="556677889900113" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border-radius: 999px; background: #F3DFA6; color: #4A3604; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 999px; background: #B8821F"></span>Not checked yet</span>
+<span style="font-size: 13px; line-height: 1.45; color: #5F6961">Added just now. Press Check access.</span>
+</div>
+<button type="button" aria-label="Remove ad account 2" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #5F6961; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+<div>
+<button type="button" style="min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: #0E2A20; font: 600 15px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>Add an ad account</button>
+</div>
+</div>
+<div style="margin-top: 20px; padding-top: 22px; border-top: 1px solid #E1E6DF; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px">
+<label for="a-g" style="flex: 1 1 100%; font-size: 14px; font-weight: 700">Google ad account</label>
+<input id="a-g" type="text" disabled placeholder="Customer ID" style="flex: 1 1 260px; max-width: 340px; box-sizing: border-box; min-height: 52px; padding: 0 16px; border: 1px solid #E1E6DF; border-radius: 12px; background: #F2F5F1; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+<span style="display: inline-flex; padding: 5px 12px; border-radius: 999px; background: #E3EDE6; font-size: 13px; font-weight: 700">Later</span>
+<span style="flex: 1 1 200px; font-size: 13px; line-height: 1.45; color: #5F6961">Opens when Google Ads is connected.</span>
+</div>
+<p style="margin: 22px 0 0; max-width: 720px; font-size: 14px; line-height: 1.55; color: #5F6961">Check access tests that Scalerbees can read each account's spend. If it cannot, give access in Meta's business settings and check again. All spend on these accounts counts as the seller's cost, with 18% GST added.</p>
+</section>
+<section id="s4" aria-labelledby="s4-h" style="background: #fff; border: 1px solid #E1E6DF; border-radius: 20px; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 999px; background: #0E2A20; color: #E9BC55; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">4</span>
+<div>
+<h2 id="s4-h" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 32px">Rates and commissions</h2>
+<p style="margin: 4px 0 0; max-width: 620px; font-size: 15px; line-height: 1.5; color: #5F6961">What the seller is charged. Set at onboarding, changed here when a rate changes.</p>
+</div>
+</div>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px; align-items: stretch">
+<div style="display: flex; flex-direction: column; border: 1px solid #E1E6DF; border-radius: 16px; padding: 20px">
+<div style="font-size: 14px; font-weight: 700">Flat shipping fee, per AWB</div>
+<div style="margin-top: 12px; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">₹90</div>
+<div style="margin-top: 10px; min-height: 40px; font-size: 13px; line-height: 1.45; color: #5F6961">In force since 9 Nov 2026.</div>
+<div style="min-height: 30px; margin-top: 6px"><span style="display: inline-flex; padding: 4px 11px; border-radius: 999px; background: #F3DFA6; color: #4A3604; font-size: 13px; font-weight: 700; white-space: nowrap">Next: ₹95 from 1 Jan 2027</span></div>
+<div style="margin-top: 14px; padding-top: 16px; border-top: 1px solid #E1E6DF; display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px">
+<div><label for="r-ship-v" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #5F6961">New rate</label><input id="r-ship-v" type="text" inputmode="decimal" placeholder="₹" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 15px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20"></div>
+<div><label for="r-ship-d" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #5F6961">Starts from</label><input id="r-ship-d" type="text" placeholder="1 Jan 2027" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 15px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20"></div>
+</div>
+<button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap; justify-content: center; margin-top: 10px">Add new rate</button>
+</div>
+<div style="display: flex; flex-direction: column; border: 1px solid #E1E6DF; border-radius: 16px; padding: 20px">
+<div style="font-size: 14px; font-weight: 700">Scalerbees commission, before GST</div>
+<div style="margin-top: 12px; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">3%</div>
+<div style="margin-top: 10px; min-height: 40px; font-size: 13px; line-height: 1.45; color: #5F6961">3.54% with GST. In force since 9 Nov 2026.</div>
+<div style="min-height: 30px; margin-top: 6px"></div>
+<div style="margin-top: 14px; padding-top: 16px; border-top: 1px solid #E1E6DF; display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px">
+<div><label for="r-comm-v" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #5F6961">New rate</label><input id="r-comm-v" type="text" inputmode="decimal" placeholder="%" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 15px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20"></div>
+<div><label for="r-comm-d" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #5F6961">Starts from</label><input id="r-comm-d" type="text" placeholder="1 Jan 2027" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 15px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20"></div>
+</div>
+<button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap; justify-content: center; margin-top: 10px">Add new rate</button>
+</div>
+<div style="display: flex; flex-direction: column; border: 1px solid #E1E6DF; border-radius: 16px; padding: 20px; background: #F2F5F1">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700">GST rate <span style="display: flex; color: #5F6961"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span></div>
+<div style="margin-top: 12px; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">18%</div>
+<div style="margin-top: 10px; font-size: 13px; line-height: 1.45; color: #5F6961">The same for every seller. Added to ad spend and to the commission.</div>
+</div>
+</div>
+<p style="margin: 20px 0 0; max-width: 720px; font-size: 14px; line-height: 1.55; color: #5F6961">A new rate applies to orders placed on or after its start date. Orders placed earlier keep the rate they had, so past weeks do not move.</p>
+<h3 style="margin: 28px 0 12px; font-size: 16px; font-weight: 700">Rate history</h3>
+<div style="overflow-x: auto">
+<div style="min-width: 660px; border: 1px solid #E1E6DF; border-radius: 16px; overflow: hidden">
+<table class="t" style="width: 100%; font-size: 15px; background: #fff">
+<thead>
+<tr><th scope="col" style="width: 24%; padding: 14px 12px 12px; text-align: left; font-size: 13px; font-weight: 700; color: #5F6961; border-bottom: 1px solid #BFCABF; background: #fff; padding-left: 20px">Rate</th><th scope="col" style="width: 9%; padding: 14px 12px 12px; text-align: left; font-size: 13px; font-weight: 700; color: #5F6961; border-bottom: 1px solid #BFCABF; background: #fff">Value</th><th scope="col" style="width: 13%; padding: 14px 12px 12px; text-align: left; font-size: 13px; font-weight: 700; color: #5F6961; border-bottom: 1px solid #BFCABF; background: #fff">From</th><th scope="col" style="width: 13%; padding: 14px 12px 12px; text-align: left; font-size: 13px; font-weight: 700; color: #5F6961; border-bottom: 1px solid #BFCABF; background: #fff">To</th><th scope="col" style="width: 15%; padding: 14px 12px 12px; text-align: left; font-size: 13px; font-weight: 700; color: #5F6961; border-bottom: 1px solid #BFCABF; background: #fff">Status</th><th scope="col" style="width: 26%; padding: 14px 12px 12px; text-align: left; font-size: 13px; font-weight: 700; color: #5F6961; border-bottom: 1px solid #BFCABF; background: #fff; padding-right: 20px">Set by</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #FBF4E1; padding-left: 20px; font-weight: 600">Flat shipping fee</th><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #FBF4E1; font-weight: 600">₹95</td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #FBF4E1">1 Jan 2027</td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #FBF4E1">–</td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #FBF4E1"><div><span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border-radius: 999px; background: #F3DFA6; color: #4A3604; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 999px; background: #B8821F"></span>Scheduled</span></div></td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #FBF4E1; padding-right: 20px; color: #5F6961">Ananya R., 23 Dec 2026</td></tr>
+<tr><th scope="row" style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff; padding-left: 20px; font-weight: 600">Flat shipping fee</th><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff; font-weight: 600">₹90</td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff">9 Nov 2026</td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff">31 Dec 2026</td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff"><div><span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border-radius: 999px; background: #E3EDE6; color: #0E2A20; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 999px; background: #188038"></span>In force</span></div></td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff; padding-right: 20px; color: #5F6961">Ananya R., 9 Nov 2026</td></tr>
+<tr><th scope="row" style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff; padding-left: 20px; font-weight: 600">Commission, before GST</th><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff; font-weight: 600">3%</td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff">9 Nov 2026</td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff">–</td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff"><div><span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border-radius: 999px; background: #E3EDE6; color: #0E2A20; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 999px; background: #188038"></span>In force</span></div></td><td style="padding: 14px 12px; text-align: left; border-bottom: 1px solid #E1E6DF; background: #fff; padding-right: 20px; color: #5F6961">Ananya R., 9 Nov 2026</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="s5" aria-labelledby="s5-h" style="background: #fff; border: 1px solid #E1E6DF; border-radius: 20px; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 999px; background: #0E2A20; color: #E9BC55; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">5</span>
+<div>
+<h2 id="s5-h" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 32px">Login</h2>
+<p style="margin: 4px 0 0; max-width: 620px; font-size: 15px; line-height: 1.5; color: #5F6961">How the seller gets into their panel. Your team opens it from All sellers instead, under your own names.</p>
+</div>
+</div>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px 24px">
+<div>
+<label for="l-sid" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Signs in with</span></label>
+<div style="display: flex; gap: 10px">
+<div style="flex: 1; min-width: 0; position: relative">
+<input id="l-sid" type="text" value="SB-7K4M-2QXP" readonly style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 44px 0 16px; border: 1px solid #E1E6DF; border-radius: 12px; background: #F2F5F1; font: 600 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+<span style="position: absolute; right: 16px; top: 18px; display: flex; color: #5F6961"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+</div>
+<button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap; min-height: 52px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>Copy</button>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">One login per seller. Capitals and dashes do not matter when signing in.</p>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Password</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-height: 52px">
+<span style="font-size: 16px; font-weight: 500">Set on 9 Nov 2026</span>
+<button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap">Set a new password</button>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">Stored scrambled, so nobody can look it up. Give a new one to the seller directly.</p>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Sign-in</span></div>
+<label for="l-on" style="display: flex; align-items: center; gap: 12px; min-height: 52px; font-size: 16px; font-weight: 500"><input id="l-on" type="checkbox" checked style="width: 22px; height: 22px; margin: 0; accent-color: #0E2A20">Oakline Home can sign in</label>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">Untick to stop sign-in without deleting anything.</p>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Status</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 52px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border-radius: 999px; background: #E3EDE6; color: #0E2A20; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 999px; background: #188038"></span>Active</span>
+<span style="font-size: 15px; color: #5F6961">Last signed in today, 9:12 AM</span>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">Five wrong passwords lock the login for 15 minutes. A locked login can be opened from here.</p>
+</div>
+</div>
+</section>
+<section id="s6" aria-labelledby="s6-h" style="background: #fff; border: 1px solid #E1E6DF; border-radius: 20px; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 999px; background: #0E2A20; color: #E9BC55; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">6</span>
+<div>
+<h2 id="s6-h" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 32px">Store and shipping</h2>
+<p style="margin: 4px 0 0; max-width: 620px; font-size: 15px; line-height: 1.5; color: #5F6961">Where this seller's orders and parcels come from.</p>
+</div>
+</div>
+
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 28px">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div>
+<label for="s-shop" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Shopify store</span></label>
+<input id="s-shop" type="text" value="oakline-home.myshopify.com" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Connect with</span></div>
+<div role="group" aria-label="Connect with" style="display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #F2F5F1; border: 1px solid #E1E6DF; border-radius: 999px">
+<button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #0E2A20; color: #fff; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer">App client ID and secret</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: #5F6961; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer">Existing app token</button>
+</div>
+</div>
+<div>
+<label for="s-cid" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Client ID</span></label>
+<input id="s-cid" type="text" value="5e0f3a9c2b7d41e8a6c4f1b09d3e7a52" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+</div>
+<div>
+<label for="s-sec" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Client secret</span></label>
+<div style="display: flex; gap: 10px">
+<input id="s-sec" type="password" value="saved-secret-hidden" readonly style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #E1E6DF; border-radius: 12px; background: #F2F5F1; font: 600 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20; flex: 1; min-width: 0; width: auto">
+<button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap; min-height: 52px">Replace</button>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">Typed once, then hidden. Saved on 9 Nov 2026.</p>
+</div>
+</div>
+<aside aria-label="How to connect a store" style="flex: 1 1 250px; min-width: 0; box-sizing: border-box; padding: 20px; border-radius: 16px; background: #F2F5F1">
+<h3 style="margin: 0 0 14px; font-size: 15px; font-weight: 700">Connecting a store</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5; color: #0E2A20">
+<li style="display: flex; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #fff; border: 1px solid #BFCABF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">1</span><span>Open the seller's Shopify with a staff login that has the App developer role, or sit with the store owner.</span></li>
+<li style="display: flex; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #fff; border: 1px solid #BFCABF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">2</span><span>In the developer dashboard, create an app with the four read permissions shown here, and release it.</span></li>
+<li style="display: flex; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #fff; border: 1px solid #BFCABF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">3</span><span>Install the app on the store.</span></li>
+<li style="display: flex; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #fff; border: 1px solid #BFCABF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">4</span><span>Paste its Client ID and Client secret here, then check the connection.</span></li>
+</ol>
+</aside>
+</div>
+<div style="margin-top: 22px; padding: 16px 20px; border-radius: 16px; background: #F2F5F1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border-radius: 999px; background: #E3EDE6; color: #0E2A20; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 999px; background: #188038"></span>Connected</span>
+<span style="font-size: 14px; color: #5F6961">Checked today, 2:00 PM · token renews by itself every day</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #fff; border: 1px solid #E1E6DF; font-size: 13px; font-weight: 600; white-space: nowrap"><span style="display: flex; color: #188038"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>read_orders</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #fff; border: 1px solid #E1E6DF; font-size: 13px; font-weight: 600; white-space: nowrap"><span style="display: flex; color: #188038"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>read_all_orders</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #fff; border: 1px solid #E1E6DF; font-size: 13px; font-weight: 600; white-space: nowrap"><span style="display: flex; color: #188038"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>read_products</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #fff; border: 1px solid #E1E6DF; font-size: 13px; font-weight: 600; white-space: nowrap"><span style="display: flex; color: #188038"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>read_inventory</span>
+</div>
+</div>
+<button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Check connection</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px 24px; margin-top: 24px; padding-top: 24px; border-top: 1px solid #E1E6DF">
+<div>
+<label for="s-ai" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>AiShyp customer code</span></label>
+<input id="s-ai" type="text" value="OAKLINE01" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">One AiShyp account per seller.</p>
+</div>
+<div>
+<label for="s-live" style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #0E2A20"><span>Went live on</span></label>
+<input id="s-live" type="text" value="9 Nov 2026" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #BFCABF; border-radius: 12px; background: #fff; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #0E2A20">
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #5F6961">History starts on this date.</p>
+</div>
+</div>
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px">
+<p style="margin: 0; flex: 1 1 320px; font-size: 14px; line-height: 1.55; color: #5F6961">Data last refreshed today, 2:00 PM. Saving a connected store with an AiShyp code starts the first pull.</p>
+<button type="button" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"></path><path d="M20 4v5h-5"></path></svg>Refresh now</button>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 20px 28px; background: #fff; border: 1px solid #E1E6DF; border-radius: 20px">
+<p style="margin: 0; flex: 1 1 320px; font-size: 14px; line-height: 1.55; color: #5F6961">Every change is saved with your name and the time, and shows in the audit log as made for Oakline Home.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="master.html" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; border: 1px solid #BFCABF; border-radius: 999px; background: #fff; color: #0E2A20; font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap; min-height: 52px; padding: 0 22px; font-size: 15px">Cancel</a>
+<button type="button" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #E9BC55; color: #0E2A20; font: 650 15px 'Hanken Grotesk', system-ui, sans-serif; display: flex; align-items: center; gap: 10px; cursor: pointer">Save changes</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

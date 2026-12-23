@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.DS_Store
+
+# Secrets never go into a commit. Only the example file does.
+.env
+.env.*
+!.env.example
