@@ -75,6 +75,7 @@ Needs Node.js 24 and Docker. Run these from the top folder.
 | Run the app at http://localhost:3000 | `npm run dev` |
 | Run the worker once | `npm run worker` |
 | Make the first team admin login | `npm run admin:add` |
+| Make a made-up seller with a login to try the panel, or delete it again | `npm run test-seller`, or `npm run test-seller -- delete` |
 | Show or change a setting for all sellers | `npm run setting`, or `npm run setting -- gst_rate 0.18 2027-04-01` |
 | Save cleaned sample responses from a live source (uses the keys in `.env`) | `npm run samples -- shopify`, `npm run samples -- meta`, or `npm run samples -- aishyp AWB:ORDER` |
 | Run code checks and tests (needs the database) | `npm run check` |

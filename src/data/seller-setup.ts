@@ -9,7 +9,8 @@ import { newSellerCode } from '../lib/ids.ts';
 import { pictureUrl } from './seller-pages.ts';
 import type { FieldErrors, SetupInput } from './setup-form.ts';
 
-type Admin = Pick<SignedIn, 'user_id' | 'name' | 'role' | 'view_as'>;
+/** Who makes the change. A command in the terminal has no user of its own. */
+type Admin = Pick<SignedIn, 'name' | 'role' | 'view_as'> & { user_id: number | null };
 type Change = { field: string; from: unknown; to: unknown };
 
 const REFRESH_EVERY_MINUTES = 15;

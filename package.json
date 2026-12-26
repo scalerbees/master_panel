@@ -19,6 +19,7 @@
     "build": "next build",
     "start": "next start",
     "admin:add": "node --env-file-if-exists=.env scripts/add-admin.ts",
+    "test-seller": "node --env-file-if-exists=.env scripts/test-seller.ts",
     "setting": "node --env-file-if-exists=.env scripts/change-setting.ts",
     "samples": "node --env-file-if-exists=.env scripts/pull-samples.ts",
     "worker": "node --env-file-if-exists=.env src/worker/main.ts",

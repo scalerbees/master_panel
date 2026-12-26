@@ -1,7 +1,7 @@
 // The audit log in plain words.
 const ACTIONS: Record<string, string> = {
   sign_in: 'Signed in', view_as: 'Opened the seller’s panel', export: 'Downloaded a file', create_seller: 'Created the seller', change_setup: 'Changed the setup',
-  first_pull: 'Started the first data pull', refresh_now: 'Asked for a refresh', unlock_login: 'Unlocked the login', add_team_login: 'Added a team login',
+  delete_test_seller: 'Deleted the test seller', first_pull: 'Started the first data pull', refresh_now: 'Asked for a refresh', unlock_login: 'Unlocked the login', add_team_login: 'Added a team login',
   change_team_login: 'Changed a team login', change_status_table: 'Changed the AiShyp status table', change_setting: 'Changed a setting for all sellers',
 };
 export const actionWords = (action: string) => ACTIONS[action] ?? action;
